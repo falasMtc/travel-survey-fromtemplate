@@ -1,0 +1,169 @@
+
+aside.sidebar.col-lg-4 {
+  margin-top: 30px;
+
+  @include respond-to(large) {
+    margin-top: 0;
+    padding-right: 70px;
+  }
+
+  @include respond-to(xlarge) {
+    padding-right: 0;
+  }
+}
+
+
+.sidebar__block {
+  margin-bottom: 50px;
+  border-radius: 4px;
+  background-color: $white;
+  padding: 20px 25px 30px;
+
+  &:last-child {
+    margin-bottom: 0px;
+  }
+
+  .sidebar__title {
+    @include font-size(21, 24);
+    position: relative;
+    margin: 0 0 15px;
+    font-family: $sidebar-heading-font;
+    font-weight: $regular;
+    color: $text-color;
+
+    &:after {
+      display: block;
+      position: absolute;
+      bottom: -14px;
+      width: 80px;
+      height: 4px;
+      background-color: $brand-secondary;
+      content: '';
+    }
+  }
+}
+
+.sidebar__block--documents {
+  background-color: $sidebar-documents-bg;
+}
+
+.sidebar__block--news {
+  border: 1px solid $midnight-blue-15;
+  background: #fff;
+}
+
+.sidebar__block--related-media {
+  border: none;
+  background: $midnight-blue;
+  color: $white;
+  .sidebar__title {
+    color: $white;
+  }
+  .view-related-media {
+    .views-row {
+      a {
+        color: $white;
+        &:hover,
+        &:focus {
+          color: $sky-blue;
+        }
+      }
+      + .views-row {
+        border-top-color: $midnight-blue-90;
+      }
+    }
+  }
+}
+
+.sidebar__block--related-gallery,
+.sidebar__block--related-videos {
+  background-color: $midnight-blue;
+  h2.sidebar__title {
+    color: $white;
+  }
+}
+
+.sidebar__block--exec {
+  background: no-repeat center url(../images/bg-pattern-exec-waves01.png) $midnight-blue;
+  color: #fff;
+  h2 {
+    font-weight: $regular;
+    @include font-size(28, 33);
+    margin: 5px 0 10px;
+    color: $mtc-gold;
+  }
+}
+
+.sidebar__block--advisors {
+  background: $sky-blue-15;
+  color: $midnight-blue;
+  h2 {
+    font-weight: $regular;
+    @include font-size(28, 33);
+    margin: 5px 0 10px;
+    color: $medium-blue;
+  }
+}
+
+.sidebar__block--promo-box {
+  .field-name-field-custom-widget > .field__item {
+    margin-bottom: 40px;
+  }
+}
+
+.sidebar__block--govdelivery {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sidebar__block--bay-link {
+  position: relative;
+  padding: 0;
+  border-radius: 0;
+}
+
+.sidebar__block--secondary-nav {
+  padding: 0;
+  padding-top: 20px;
+  margin-bottom: 20px;
+
+  &:after {
+    display: block;
+    position: absolute;
+    top: 0;
+    width: 80px;
+    height: 1px;
+    background-color: $midnight-blue-15;
+    content: '';
+  }
+
+  ul {
+    li {
+      @include font-size(17, 23);
+      margin-bottom: 16px;
+
+      a {
+        color: $midnight-blue;
+        &:hover,
+        &:focus {
+          color: $mtc-red;
+          text-decoration: underline;
+        }
+      }
+      &.menu-item--active-trail a {
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+.sidebar__block--series-nav {
+  background-color: $sky-blue-05;
+
+  @include respond-to(large) {
+    background-color: transparent;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}

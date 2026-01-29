@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env
+/out
+/out
+/out/js
+/out/scss
+out/.DS_Store
+out/.DS_Store

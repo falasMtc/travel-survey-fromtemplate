@@ -1,0 +1,197 @@
+// Add local variables below
+
+// colors
+$sky-blue:         #009EDD;
+$sky-blue-a11y:    #007EB1;
+$sky-blue-bg:      #005F85; // a11y contrast change from #007CAD;
+$medium-blue:      #336699;
+$medium-blue-bg:   #285B8E;
+$mtc-red:          #AA2700; // a11y contrast change from #C72E00;
+$mtc-red-bg:       #C62E00;
+$mtc-gold:         #FBAC18;
+$forest-green:     #055142;
+$grass-green:      #5EA037;
+$grass-green-bg:   #45852E;
+$mtc-teal:         #068477;
+$mtc-teal-bg:      #067A6E;
+$mtc-teal-bg-a11y: #00645A;
+$mtc-orange:       #F37720;
+$mtc-orange-bg:    #C2570A;
+$midnight-blue:    #00303F;
+$mtc-purple:       #97519F;
+$mtc-purple-bg:    #823C8A;
+$mtc-gray:         #597882;
+$mtc-gray-bg:      #455C64;
+$ash:              #2A2A2A;
+$white:            #FFFFFF;
+
+// tints
+$midnight-blue-95: #0D3A49;
+$midnight-blue-90: #194552;
+$midnight-blue-50: #7F979F;
+$midnight-blue-25: #BFCBCF;
+$midnight-blue-15: #D9E0E2;
+$midnight-blue-10: #E5EAEC;
+$midnight-blue-05: #F2F4F5;
+$midnight-blue-03: #F7F9F9;
+$sky-blue-20:      #CCECF8;
+$sky-blue-15:      #D9F0FA;
+$sky-blue-10:      #E5F5FC;
+$sky-blue-08:      #edf7fb;
+$sky-blue-05:      #F2FAFD;
+$mtc-purple-15:    #EFE5F1;
+$mtc-purple-10:    #F5EEF5;
+$mtc-purple-08:    #f6f1f7;
+$mtc-purple-05:    #FAF6FA;
+$mtc-purple-mm-bg: #E5D4E7;
+$mtc-teal-50:      #82C1BB;
+$mtc-teal-15:      #DAEDEB;
+$mtc-teal-10:      #E6F3F1;
+$mtc-teal-08:      #edf5f4;
+$mtc-teal-05:      #F3F9F8;
+$grass-green-25:   #D7E8CE;
+$grass-green-15:   #E7F1E1;
+$grass-green-10:   #EFF6EB;
+$grass-green-08:   #f8faf5;
+$grass-green-05:   #F7FAF5;
+$mtc-orange-50:    #F9BB8F;
+$mtc-orange-25:    #FCDDC7;
+$mtc-orange-15:    #FDEBDE;
+$mtc-orange-10:    #FEF1E9;
+$mtc-orange-08:    #fcf4ee;
+$mtc-orange-05:    #FEF8F4;
+
+// tints of the darker bg colors for demo purposes: these looked muddy as tints
+$sky-blue-bg-15:   #D9EBF3;
+$sky-blue-bg-10:   #E6F2F7;
+$grass-green-bg-15:#E3EDE0;
+$grass-green-bg-10:#ECF3EA;
+$mtc-orange-bg-15: #F6E6DA;
+$mtc-orange-bg-10: #F9EEE7;
+
+
+// bg darker for card hover
+$midnight-blue-bg-hover:  #061e28;
+$sky-blue-bg-hover:       #255f90;
+$mtc-purple-bg-hover:     #723e80;
+$mtc-teal-bg-hover:       #2b655b;
+$grass-green-bg-hover:    #3d6628;
+$mtc-orange-bg-hover:     #a1441d;
+$mtc-red-bg-hover:        #a52d17;
+
+// color assignments
+$brand-primary: $midnight-blue;
+$brand-secondary: $sky-blue;
+$back-to-top: #515151;
+
+// text
+$text-color: $midnight-blue;
+$h1-color: $text-color;
+$h2-color: $text-color;
+$h3-color: $text-color;
+$h4-color: $text-color;
+$body-link-color: $mtc-red;
+$body-link-color-hover: $mtc-red;
+$body-link-underline: $midnight-blue-50;
+
+// menus
+$menu-hover-mobile: $sky-blue-10;
+$menu-secondary-hover: $sky-blue-20;
+$sidebar-menu-bg: $midnight-blue-05;
+$sidebar-menu-bg-active: $midnight-blue-15;
+
+// sidebar blocks
+$sidebar-separator: $midnight-blue-15;
+$sidebar-link-color: $text-color;
+$sidebar-link-color-hover: $sky-blue-bg;
+$sidebar-documents-bg: $midnight-blue-05;
+
+// header
+$border-header: $midnight-blue-25;
+
+// footer and pre-footer
+$pre-footer-bg: $sky-blue-a11y;
+$footer-bg: $midnight-blue;
+$footer-text-color: $white;
+$menu-link-footer: $mtc-gold;
+
+// cta
+$cta-text-color: $midnight-blue;
+$cta-text-color-hover: $midnight-blue-90;
+
+// tabs
+$tab-label-color: $midnight-blue;
+$tab-bg-active: $white;
+$tab-bg: $sky-blue-10;
+$tab-bg-hover: $sky-blue-20;
+$tab-border-color: $midnight-blue-50;
+
+// accordions
+$accordion-label-color: $midnight-blue;
+$accordion-label-color-active: $white;
+$accordion-bar-bg-active: $midnight-blue;
+$accordion-bar-bg: $white;
+$accordion-bar-bg-hover: $midnight-blue-15;
+$accordion-bar-border-color: $midnight-blue-50;
+$accordion-content-bg: $sky-blue-10;
+
+// meeting type accent color
+$meeting: $medium-blue-bg;
+$event: $mtc-purple;
+$webinar: $mtc-orange-bg;
+
+// cards
+$card-heading-color: #1D5083; // a11y contrast change from $medium-blue;
+
+// forms
+$form-placeholder: $mtc-gray;
+$form-border: $midnight-blue-15;
+
+// @todo: undefined in style guide
+$bg-mega: #F8FCFE;
+$body-bullet-color: #80979F;
+
+// fonts
+$nunito: 'Nunito', 'Helvetica Neue', 'Arial', sans-serif;
+$nunito-sans: 'Nunito Sans', 'Helvetica Neue', 'Arial', sans-serif;
+$fontawesome: 'Font Awesome 5 Pro';
+
+$header-font: $nunito;
+$menu-font-primary: $nunito;
+$menu-font-secondary: $nunito-sans;
+
+$h1-font: $nunito;
+$sidebar-heading-font: $nunito;
+$heading-font: $nunito-sans;
+$subscribe-heading-font: $nunito;
+$card-heading-font: $nunito;
+$block-heading-font: $nunito;
+
+$body-font: $nunito-sans;
+
+$tab-font: $nunito;
+$accordion-label-font: $nunito;
+$button-font: $nunito;
+$cta-font: $nunito-sans;
+
+// weights
+$light: 300;
+$regular: 400;
+$semibold: 600;
+$bold: 700;
+$extrabold: 800;
+
+
+// breakpoints for respond-to mixin
+$breakpoints: (
+  // Mobile - >= 360px
+  'small':  544px,
+  // Tablet - ≥ 768px
+  'medium': 768px,
+  // Desktop - ≥ 1024px
+  'large':  992px,
+  // XL Desktop - ≥ 1200px
+  'xlarge': 1200px,
+  // Max - ≥ 1440px
+  'max': 1440px
+) !default;

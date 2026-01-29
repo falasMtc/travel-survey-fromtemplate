@@ -1,0 +1,146 @@
+@import "init/init";
+@import "base/base";
+@import "layout/layout";
+@import "dashboard/dashboard";
+
+.dashboard {
+  background-color: $midnight-blue-05;
+
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  main {
+    @include font-size(17,27);
+    padding: 135px 0 40px;
+
+    @include respond-to(large) {
+      padding-top: 90px;
+      height: 100vh;
+    }
+  }
+
+  h1 {
+    @include font-size(28,32);
+
+    @include respond-to(large) {
+      @include font-size(50,54);
+    }
+  }
+
+  h2 {
+    margin: 9px 0 12px;
+    font-family: $nunito-sans;
+    font-weight: $regular;
+  }
+
+  h3 {
+    @include font-size(18,27);
+    margin-bottom: 0;
+  }
+
+  .page-summary {
+    @include font-size(19,24);
+    margin-bottom: 14px;
+    font-weight: $light;
+
+    @include respond-to(large) {
+      @include font-size(24,32);
+    }
+  }
+
+  .image--full {
+    max-width: 730px;
+    overflow: hidden;
+
+    @include respond-to(small) {
+      border-radius: 4px;
+    }
+  }
+
+  figure {
+    margin: 20px -20px 40px;
+
+    figcaption {
+      padding: 0 20px;
+    }
+
+    @include respond-to(small) {
+      margin: 20px 0 40px;
+
+      figcaption {
+        padding: 0;
+      }
+    }
+  }
+
+  figcaption {
+    @include font-size(14,17);
+    margin-top: 10px;
+    font-family: $nunito-sans;
+    font-weight: $semibold;
+
+    .image-credit {
+      @include font-size(12,17);
+      font-weight: $light;
+      font-style: italic;
+    }
+  }
+
+  .content {
+    @include respond-to(large) {
+      margin-left: 255px;
+    }
+
+    @include respond-to(xlarge) {
+      margin-left: 285px;
+    }
+
+    @include respond-to(max) {
+      margin-left: 315px;
+    }
+
+    a {
+      color: $body-link-color;
+      border-bottom: 1px dashed $body-link-underline;
+      text-decoration: none;
+
+      // prevent long urls and other links from extending outside column
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      -ms-word-break: break-all;
+      word-break: break-all;
+      word-break: break-word;
+      -ms-hyphens: auto;
+      -moz-hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+
+      &:hover,
+      &:active,
+      &:focus {
+        color: $body-link-color;
+        border-bottom: 1px solid $body-link-color;
+        text-decoration: none;
+      }
+    }
+  }
+
+  &--content {
+    .content {
+      @include respond-to(large) {
+        max-width: 730px;
+
+        figure {
+          margin-right: -60px;
+
+          figcaption {
+            padding-right: 60px;
+          }
+        }
+      }
+    }
+  }
+}
+

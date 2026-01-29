@@ -1,0 +1,30 @@
+// WIP feature removed for launch
+
+.search-submit {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  border: 0;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  width: 35px;
+  height: 35px;
+  padding: 3px 0;
+  cursor: pointer;
+  z-index: 10;
+
+  &:after {
+    display: block;
+    width: 35px;
+    height: 35px;
+    font-family: $fontawesome;
+    font-weight: $light;
+    font: var(--fa-font-light);
+    color: $text-color;
+    @include font-size(18, 27);
+    text-align: center;
+    content: '\f002';
+  }
+}

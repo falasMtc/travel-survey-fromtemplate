@@ -1,0 +1,14 @@
+button,
+.button {
+  @include button-style;
+}
+
+.button--arrow {
+  &:after {
+    margin-left: 12px;
+    font-family: $fontawesome;
+    font-weight: $regular;
+    font: var(--fa-font-regular);
+    content: '\f061';
+  }
+}

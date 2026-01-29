@@ -1,0 +1,88 @@
+h1,
+.h1 {
+  @include font-size(28, 30);
+  margin: 0 0 20px;
+  color: $h1-color;
+  font-family: $h1-font;
+  font-weight: $regular;
+
+  @include respond-to(small) {
+    @include font-size(36, 40);
+  }
+
+  @include respond-to(large) {
+    @include font-size(46, 50);
+    font-weight: $light;
+  }
+
+  @include respond-to(xlarge) {
+    @include font-size(50, 54);
+  }
+  @include respond-to(max) {
+    @include font-size(60, 65);
+  }
+}
+
+h2,
+.h2 {
+  @include font-size(24, 27);
+  color: $h2-color;
+  font-family: $heading-font;
+  font-weight: $semibold;
+  margin-bottom: 0.625rem; //10px
+}
+
+h3,
+.h3 {
+  @include font-size(18, 30);
+  color: $h3-color;
+  font-family: $heading-font;
+  font-weight: $extrabold;
+}
+
+h4,
+.h4 {
+  @include font-size(17, 30);
+  color: $h4-color;
+  font-family: $heading-font;
+  font-weight: $light;
+  font-style: italic;
+}
+
+strong {
+  font-weight: $extrabold;
+}
+
+.rtecenter {
+  text-align: center;
+}
+
+.rteleft {
+  text-align: left;
+}
+
+.rteright {
+  text-align: right;
+}
+
+.sr-only,
+.visually-hidden {
+  @include sr-only;
+}
+
+p.float-left-half-medium {
+  margin-bottom: 30px;
+  @include respond-to(medium) {
+    float: left;
+    width: calc(50% - 15px);
+    margin-right: 30px;
+  }
+}
+p.float-right-half-medium {
+  margin-bottom: 30px;
+  @include respond-to(medium) {
+    float: right;
+    width: calc(50% - 15px);
+    margin-left: 30px;
+  }
+}

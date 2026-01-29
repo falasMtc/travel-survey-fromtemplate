@@ -1,0 +1,40 @@
+{
+    "headers": [
+      {
+        "source": "**/*",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self' https://*.tableau.com https://public.tableau.com 'unsafe-inline' 'unsafe-eval'; img-src 'self' data: https://*.tableau.com https://public.tableau.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.tableau.com https://public.tableau.com; style-src 'self' 'unsafe-inline' https://*.tableau.com https://public.tableau.com; connect-src 'self' https://*.tableau.com https://public.tableau.com https://jsapi.mtcanalytics.org:11000;"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Access-Control-Allow-Methods",
+            "value": "GET, OPTIONS"
+          },
+          {
+            "key": "Access-Control-Allow-Headers",
+            "value": "*"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      { "source": "/**", "destination": "/index.html" }
+    ],
+    "public": "out",
+    "etag": true,
+    "compression": true
+  }
+  

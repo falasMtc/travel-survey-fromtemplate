@@ -1,0 +1,142 @@
+// Tab and Label
+.field-name-field-tabs {
+  @extend %row-margin;
+  position: relative;
+  margin-left: -35px;
+  margin-right: -35px;
+
+  @include respond-to(small) {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.field-name-field-tabs .tab-list-wrapper {
+  position: relative;
+  z-index: 1;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  @include respond-to(small) {
+    overflow-x: hidden;
+  }
+}
+
+.tab-list-wrapper > ul.nav-tabs {
+  list-style-type: none;
+  margin: 0;
+  padding: 0 19px;
+  display: table;
+
+  @include respond-to(small) {
+    padding: 0;
+    display: flex;
+    width: 100%;
+  }
+}
+
+.tab-list-wrapper > ul.nav-tabs > li {
+  @include font-size(16, 18);
+  margin: 0;
+  padding: 0;
+  font-weight: $regular;
+  overflow: hidden;
+  white-space: nowrap;
+  display: table-cell;
+
+  @include respond-to(small) {
+    display: block;
+    white-space: normal;
+  }
+
+  + li {
+    padding-left: 5px;
+
+    @include respond-to(small) {
+      padding: 0;
+      margin-left: 5px;
+    }
+  }
+
+  @include respond-to(xlarge) {
+    @include font-size(21, 27);
+  }
+}
+
+.tab-list-wrapper > ul.nav-tabs > li > button {
+  display: block;
+  padding: 11px 15px;
+  color: $tab-label-color;
+  text-decoration: none;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+
+  border: 1px solid $tab-bg;
+  border-bottom: 1px solid $tab-border-color;
+  border-radius: 4px 4px 0 0;
+  background: $tab-bg;
+
+  &:hover,
+  &:focus {
+    border: 1px solid $tab-bg-hover;
+    border-bottom: 1px solid $tab-border-color;
+    background: $tab-bg-hover;
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: -webkit-focus-ring-color auto 1px;
+  }
+
+  @include respond-to(medium) {
+    padding: 11px 30px;
+  }
+}
+
+.tab-list-wrapper > ul.nav-tabs > li.active {
+
+  button {
+    color: $tab-label-color;
+    pointer-events: none;
+    border: 1px solid $tab-border-color;
+    border-bottom: 1px solid $white;
+    background: $white;
+
+    &:hover,
+    &:focus {
+      background: $white;
+      color: $tab-label-color;
+      text-decoration: none;
+    }
+  }
+}
+
+
+// Tab Content
+.tab-content {
+  position: relative;
+  top: -1px;
+  overflow: hidden;
+
+  > .active {
+    display: block;
+  }
+}
+
+.tab-pane {
+  padding: 20px 35px 30px;
+  border-radius: 0 4px 4px;
+  border-top: 1px solid $tab-border-color;
+  border-bottom: 1px solid $tab-border-color;
+  background: $white;
+  display: none;
+
+  @include respond-to(small) {
+    padding: 25px 30px 40px;
+    border: 1px solid $tab-border-color;
+  }
+
+  *:last-child {
+    margin-bottom: 0;
+  }
+}

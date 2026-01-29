@@ -1,0 +1,55 @@
+table {
+  border: 1px solid $midnight-blue-15;
+  border-radius: 4px;
+  background: $white;
+  font-family: $body-font;
+  color: $text-color;
+  @include font-size(16, 19);
+  margin-left: 0 -20px;
+  width: calc(100% + 40px);
+  padding: 0 20px;
+  overflow-x: auto;
+
+  @include respond-to(small) {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  tr:nth-child(odd) > td {
+    background: $midnight-blue-05;
+  }
+
+  tr:nth-child(even) > td {
+    background: $white;
+  }
+
+  tr > td,
+  tr > th {
+    &:first-child {
+      padding-left: 20px;
+    }
+    &:last-child {
+      padding-right: 20px;
+    }
+  }
+
+  th {
+    font-weight: $bold;
+    color: $text-color;
+    padding-right: 20px;
+  }
+
+  td,
+  th {
+    border-bottom: 1px solid $midnight-blue-15;
+    padding: 15px 10px;
+
+    *:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  caption {
+    padding-left: 20px;
+  }
+}

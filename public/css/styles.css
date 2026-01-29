@@ -1,0 +1,102 @@
+
+/* CUSTOM STYLES 
+ */
+/* Handsontable Styles  */
+.handsontable .highlightRow {
+  background: #b8520a;
+  color: white !important;
+    a {
+      color: white;
+    }
+    a:hover {
+      font-weight: bold !important;
+      color:white;
+    }
+ }
+
+
+ 
+
+.htCheckboxRendererInput {
+  text-align: center !important;
+}
+
+
+.boldFont {
+  font-weight: bold;
+}
+
+.verification-container {
+  padding-bottom: 10px;
+  padding-top:10px;
+}
+
+
+.filter-pane .button--less {
+  background-color: transparent;
+  border: 1px solid #7F979F;
+  margin-top: 15px;
+  padding: 5px 20px;
+  color: #00303F;
+  font-weight: 400;
+}
+
+.filter-pane .button--less:after {
+  margin-left: 12px;
+  font-family: "Font Awesome 6 Pro";
+  font-weight: 400;
+  font: var(--fa-font-regular);
+  content: '\f068';
+}
+
+.filter-pane .button--less:hover, .filter-pane .button--less:focus {
+  border: 1px solid #C2570A;
+}
+
+/* Update footer to be collapsed and expand on mouseover  */
+@media (min-width: 992px) {
+  /* Styling for the fixed footer */
+  .dashboard .footer {
+      position: fixed;
+      bottom: 0;
+      z-index: 201;
+      width: 240px;
+      height: 50px;  /* Initial height to show only the "Powered by" text */
+      overflow: hidden;  /* Hide the extra content initially */
+      transition: height 0.5s ease-in-out;  /* Smooth transition for height */
+  }
+
+  /* On hover, expand the footer */
+  .dashboard .footer:hover {
+      height: 220px;  /* Expand to show all content */
+  }
+
+  /* Styling for the 'Powered by' text */
+  .dashboard .footer .powered-by {
+      margin-bottom: 10px;
+  }
+
+  /* Handle expandable content (logos and additional text) */
+  .dashboard .footer .expandable-content {
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+  }
+
+  /* On hover, make the content visible */
+  .dashboard .footer:hover .expandable-content {
+      opacity: 1;
+  }
+
+  /* Optionally, you can tweak the content's position or layout here */
+}
+
+
+/* Update height to allow more real estate for sidebar nav  */
+@media (min-width: 992px) {
+  .dashboard .header__navigation {
+      width: 240px;
+      height: calc(100vh - 60px - 180px - 5px);
+      overflow-x: hidden;
+      overflow-y: auto;
+  }
+}

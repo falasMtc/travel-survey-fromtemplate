@@ -1,0 +1,53 @@
+.breadcrumb-container {
+  position: absolute;
+  top: 118px;
+  background: $medium-blue;
+  min-height: 50px;
+  width: 100%;
+
+  @include respond-to(large) {
+    top: 8px;
+    background: linear-gradient(90deg, $medium-blue 0%, $midnight-blue 100%);
+    height: 50px;
+  }
+}
+
+.breadcrumb {
+  color: $white;
+  align-items: center;
+  height: 50px;
+  margin: 0 20px;
+
+  @include respond-to(large) {
+    margin-left: 278px;
+  }
+
+  .breadcrumb-item {
+    @include font-size(13, 17);
+    font-family: $nunito-sans;
+    font-weight: $regular;
+    color: inherit;
+
+    &:first-child {
+      font-size: 18px;
+      font-weight: $bold;
+    }
+
+    a {
+      color: inherit;
+      border-bottom: 0;
+
+      &:hover,
+      &:focus,
+      &:active {
+        border-bottom: 0;
+        color: inherit;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .breadcrumb-item + .breadcrumb-item::before {
+    color: inherit;
+  }
+}

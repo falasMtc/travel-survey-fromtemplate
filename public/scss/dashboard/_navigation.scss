@@ -1,0 +1,362 @@
+.header__account-nav {
+  margin-left: 20px;
+
+  @include respond-to(large) {
+    margin-left: 0;
+  }
+
+  .dropdown-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    height: 50px;
+    @include font-size(18,27);
+    font-family: $nunito;
+    font-weight: $semibold;
+    width: 240px;
+    padding: 5px 15px 5px 40px;
+
+    &:before {
+      position: absolute;
+      left: 0;
+      border-left: 1px solid $sky-blue-10;
+      padding-left: 12px;
+      width: 30px;
+      height: 30px;
+      font-family: $fontawesome;
+      font-weight: $light;
+      font: var(--fa-font-light);
+      color: $sky-blue-10;
+      font-size: 18px;
+      line-height: 1.5;
+      content: '\f2bd';
+    }
+
+    &:after {
+      position: absolute;
+      right: 0;
+      border: 0; // override bootstrap defaults
+      border-right: 1px solid $sky-blue-10;
+      padding-right: 20px;
+      height: 30px;
+      font-family: $fontawesome;
+      font: var(--fa-font-solid);
+      color: $white;
+      font-size: 18px;
+      line-height: 1.5;
+      content: '\f0d7';
+    }
+
+    &.show {
+      &:after {
+        content: '\f0d8';
+      }
+    }
+
+    &:hover,
+    &:focus {
+      &:after {
+        color: $white;
+      }
+    }
+
+    &:hover,
+    &:focus,
+    &:active,
+    &.show {
+      background: $midnight-blue;
+
+      &:before,
+      &:after {
+        border-color: transparent;
+      }
+    }
+  }
+
+  .dropdown-menu {
+    top: -2px !important;
+    background: $midnight-blue-15;
+    border-color: $midnight-blue;
+    border-radius: 0 0 4px 4px;
+    min-width: 240px;
+    @include font-size(16,19);
+    font-family: $nunito-sans;
+    font-weight: $regular;
+    padding-top: 0;
+
+    .dropdown-item {
+      background: $midnight-blue;
+      color: $white;
+      padding: 15px 20px;
+      height: 50px;
+
+      &--icon {
+        background: transparent;
+        color: $text-color;
+        padding-left: 55px;
+
+        &:before {
+          position: absolute;
+          left: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 30px;
+          font-family: $fontawesome;
+          font-weight: $light;
+          font: var(--fa-font-light);
+          color: $text-color;
+          font-size: 18px;
+          content: '';
+        }
+
+        &:hover,
+        &:active,
+        &:focus {
+          background: $white;
+          color: $text-color;
+        }
+      }
+
+      &--account {
+        &:before {
+          content: '\f2bd';
+        }
+      }
+      &--exit {
+        &:before {
+          content: '\f08b';
+        }
+      }
+    }
+  }
+}
+
+.header__navigation {
+  z-index: 10;
+
+  @include respond-to(large) {
+    height: calc(100vh - 132px - 180px); // subtract header__logo and footer heights
+    overflow-y: scroll;
+    z-index: 0;
+  }
+
+  .navigation,
+  .navbar-collapse {
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: $white;
+  }
+
+  .navbar-collapse {
+    &.show {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      padding-bottom: 20px;
+      z-index: 5;
+    }
+  }
+
+  .nav {
+    width: 100%;
+
+    &--tools {
+      position: relative;
+      margin-top: 16px;
+
+      &:before {
+        position: absolute;
+        top: -8px;
+        left: 20px;
+        width: calc(100% - 40px);
+        height: 1px;
+        background-color: $mtc-gray;
+        content: '';
+      }
+
+      .nav-item {
+        .dropdown-toggle {
+          font-weight: $bold;
+        }
+      }
+    }
+  }
+
+  .nav-heading {
+    @include font-size(14,19);
+    font-family: $nunito-sans;
+    font-weight: $bold;
+    text-transform: uppercase;
+    margin-top: 12px;
+    padding: 8px 20px;
+  }
+
+  .nav-item {
+    position: relative;
+
+    .nav-link {
+      @include font-size(18,19);
+      font-family: $nunito-sans;
+      font-weight: $regular;
+      display: block;
+      width: 100%;
+      padding: 11px 20px;
+      color: $text-color;
+
+      &:hover,
+      &:focus,
+      &.active,
+      &.show {
+        background: $mtc-orange-gray;
+        color: $white;
+        text-decoration: none;
+
+        &:before,
+        &:after {
+          color: $white;
+        }
+      }
+
+      &--icon {
+        padding: 11px 20px 11px 55px;
+
+        &:before {
+          position: absolute;
+          left: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 30px;
+          font-family: $fontawesome;
+          font-weight: $light;
+          font: var(--fa-font-light);
+          color: $text-color;
+          font-size: 18px;
+          content: '';
+        }
+      }
+
+      &--dashboard {
+        &:before {
+          content: '\f0db';
+        }
+      }
+      &--compliance {
+        &:before {
+          content: '\f46d';
+        }
+      }
+      &--policy {
+        &:before {
+          content: '\f15c';
+        }
+      }
+      &--density {
+        &:before {
+          content: '\e603';
+        }
+      }
+      &--housing {
+        &:before {
+          content: '\e1b1';
+        }
+      }
+      &--parking {
+        &:before {
+          content: '\f540';
+        }
+      }
+      &--station {
+        &:before {
+          content: '\f5b6';
+        }
+      }
+      &--map {
+        &:before {
+          content: '\f279';
+        }
+      }
+    }
+  }
+
+  .dropdown-toggle {
+    &:after {
+      position: absolute;
+      right: 20px;
+      border: 0;
+      font-family: $fontawesome;
+      font-weight: $light;
+      font: var(--fa-font-light);
+      color: $text-color;
+      font-size: 18px;
+      content: '\203a';
+    }
+
+    &.show {
+      &:after {
+        content: '\f078';
+      }
+    }
+
+    &:hover,
+    &:focus {
+      &:after {
+        color: $white;
+      }
+    }
+  }
+
+  .dropdown-menu {
+    padding: 0;
+    margin: 0 0 20px;
+
+    &.show {
+      position: static;
+      border: 0;
+
+      @include respond-to(large) {
+        width: 240px;
+      }
+    }
+  }
+
+  .dropdown-item {
+    @include font-size(15,17);
+    margin: 20px 0 15px;
+    padding: 0 20px 0 35px;
+    font-family: $nunito-sans;
+    font-weight: $regular;
+    white-space: normal;
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+
+    &:hover,
+    &:focus,
+    &:active,
+    &.active {
+      background-color: transparent;
+      color: $text-color;
+    }
+
+    &.active {
+      font-weight: $bold;
+    }
+  }
+}
+
+// bootstrap overrides
+.navbar {
+  padding: 0;
+}
+
+// Bootstrap nav toggler is not working, so hiding it for now
+.navbar-toggler {
+  display: none;
+}

@@ -1,0 +1,30 @@
+FROM node:18-alpine AS base
+
+# Install dependencies only when needed
+FROM base AS deps
+RUN apk add --no-cache libc6-compat
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm ci
+
+# Rebuild the source code only when needed
+FROM base AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+# Production image, copy all the files and run static server
+FROM base AS runner
+WORKDIR /app
+
+# Install serve to run the static site
+RUN npm install -g serve
+
+# Copy static files from builder
+COPY --from=builder /app/out ./out
+
+EXPOSE 3000
+
+# Use serve instead of next start
+CMD ["serve", "-s", "out", "-p", "3000"]

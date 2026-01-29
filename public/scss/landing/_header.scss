@@ -1,0 +1,245 @@
+header {
+  background-color: $white;
+}
+
+.header--overlay {
+  background-color: $abag-blue;
+  color: $white;
+
+  .container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .logo {
+    display: none;
+
+    &--overlay {
+      display: block;
+    }
+  }
+
+  .header__user {
+    display: none;
+  }
+
+  .toggle--main-nav {
+    background-color: transparent;
+
+    &:after {
+      color: $white;
+      content: '\f00d';
+    }
+  }
+
+  .header__navigation {
+    background-color: transparent;
+
+    .navbar {
+      margin: 0 -10px;
+    }
+
+    .nav-item {
+      .nav-link {
+        border-top: 1px solid $medium-blue;
+        padding: 16px 16px 16px 10px;
+        color: $white;
+
+        &:hover,
+        &:focus {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .collapse,
+    .collapse:not(.show) {
+      display: block;
+    }
+  }
+}
+
+.header__branding {
+  height: 60px;
+
+  @include respond-to(large) {
+    height: 80px;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    padding: 10px 20px;
+
+    @include respond-to(medium) {
+      padding: 10px 30px;
+    }
+
+    @include respond-to(large) {
+      padding-top: 17px;
+      padding-bottom: 17px;
+    }
+    @include respond-to(xlarge) {
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+  }
+}
+
+.header__logo {
+  display: flex;
+  flex: 1;
+  margin-left: -10px;
+
+  @include respond-to(large) {
+    margin-left: -30px;
+  }
+
+  img {
+    margin-right: 12px;
+    height: 30px;
+    width: 30px;
+
+    @include respond-to(large) {
+      margin-right: 20px;
+      height: 40px;
+      width: 40px;
+    }
+  }
+}
+
+.logo {
+  &--overlay {
+    display: none;
+  }
+}
+
+.header__title {
+  @include font-size(18, 20);
+  font-family: $header-font;
+  max-width: 172px;
+
+  @include respond-to(large) {
+    @include font-size(30, 36);
+    max-width: none;
+  }
+}
+
+// WIP feature removed for launch
+//.header__search {
+//  form {
+//    position: relative;
+//    display: none;
+//  }
+//}
+
+.header__actions {
+  position: relative;
+  width: 120px;
+  height: 40px;
+
+  @include respond-to(medium) {
+    width: auto;
+    height: auto;
+  }
+}
+
+//.toggle--search, // WIP feature removed for launch
+.toggle--user-nav,
+.toggle--main-nav {
+  position: absolute;
+  top: 3px;
+  border: 0;
+  border-radius: 50%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  width: 35px;
+  height: 35px;
+  padding: 3px 0;
+  cursor: pointer;
+  z-index: 10;
+
+  &:after {
+    display: block;
+    width: 35px;
+    height: 35px;
+    font-family: $fontawesome;
+    font-weight: $light;
+    font: var(--fa-font-light);
+    color: $text-color;
+    @include font-size(18, 27);
+    text-align: center;
+    content: '\f002';
+  }
+
+  &:hover,
+  &:focus,
+  &.active {
+    background-color: $midnight-blue;
+
+    &:after {
+      color: $white;
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: -webkit-focus-ring-color auto 1px;
+  }
+}
+
+// WIP feature removed for launch
+//.toggle--search {
+//  right: 90px;
+//}
+
+.toggle--user-nav {
+  right: 45px;
+  background-color: $midnight-blue-10;
+
+  &:after {
+    content: '\f007';
+  }
+
+  @include respond-to(medium) {
+    display: none;
+  }
+}
+
+.toggle--main-nav {
+  right: 0;
+  border-radius: 4px;
+
+  &:after {
+    content: '\f0c9';
+  }
+
+  &.active {
+    &:after {
+      content: '\f00d';
+    }
+  }
+
+  @include respond-to(medium) {
+    display: none;
+  }
+}
+
+.header__user-nav {
+  display: none;
+
+  @include respond-to(medium) {
+    display: block;
+  }
+}
+
+.header__navigation {
+  background-color: $menu-bg;
+}

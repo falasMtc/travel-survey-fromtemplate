@@ -1,0 +1,735 @@
+// convert pixel values of font and line height to rems and valueless line height
+@mixin font-size($font-size: 17, $line-height: $font-size * 1.5) {
+  // Use REMs with a pixel fallback for font sizing.
+  font-size: ($font-size) + px;
+  font-size: ($font-size / 16) + rem; // divide by browser default 16px font size
+  line-height: ($line-height) / ($font-size);
+}
+
+// set aspect ratio of an image
+@mixin aspect-ratio($width: 19, $height: 9) {
+  display: block;
+  width: 100%;
+  position: relative;
+  height: 0;
+  padding: ($height / $width) * 100% 0 0 0;
+  overflow: hidden;
+  > img {
+    position: absolute;
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+  }
+}
+
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+// Alias visually-hidden for compatibility
+@mixin visually-hidden() {
+  @include sr-only();
+}
+
+// Add local mixins below
+
+// Mixin to manage responsive breakpoints
+// @author Hugo Giraudel
+// @param {String} $breakpoint - Breakpoint name
+// @require $breakpoints
+@mixin respond-to($breakpoint) {
+  // If the key exists in the map
+  @if map-has-key($breakpoints, $breakpoint) {
+    // Prints a media query based on the value
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+
+  // If the key doesn't exist in the map
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
+        + "Available breakpoints are: #{map-keys($breakpoints)}.";
+  }
+}
+
+@mixin drop-shadow-gold {
+  background-color: $gold;
+  box-shadow: 5px 5px 0 0 rgba($midnight-blue,0.30);
+  color: $midnight-blue;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus {
+    background-color: $midnight-blue;
+    color: $white;
+  }
+}
+
+@mixin drop-shadow-midnight {
+  background-color: $midnight-blue;
+  box-shadow: 5px 5px 0 0 rgba($midnight-blue,0.30);
+  color: $white;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus {
+    background-color: $gold;
+    color: $midnight-blue;
+  }
+}
+
+@mixin drop-shadow-red {
+  background-color: $mtc-red;
+  box-shadow: 5px 5px 0 0 rgba($midnight-blue,0.30);
+  color: $white;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus {
+    background-color: $midnight-blue;
+    color: $white;
+  }
+}
+
+@mixin drop-shadow-sky-blue-bg {
+  background-color: $sky-blue-bg;
+  box-shadow: 5px 5px 0 0 rgba($midnight-blue,0.30);
+  color: $white;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus {
+    background-color: $mtc-red;
+    color: $white;
+  }
+}
+
+@mixin drop-shadow {
+  box-shadow: 5px 5px 0 0 rgba($midnight-blue,0.30);
+  color: $midnight-blue;
+}
+
+@mixin button-style {
+  @include font-size(18,36);
+  background-color: $medium-blue;
+  color: $white;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 4px;
+  padding: 5px 30px;
+  font-family: $button-font;
+  font-weight: $semibold;
+  text-align: center;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus {
+    background-color: $mtc-red;
+    color: $white;
+  }
+}
+
+@mixin cta-16 {
+  @include font-size(16, 22);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  font-family: $cta-font;
+  font-weight: $bold;
+  color: $cta-text-color;
+  padding-right: 35px;
+  text-align: right;
+  transition: color 0.1s ease-in-out;
+
+  &:after {
+    position: absolute;
+    right: 0;
+    margin-right: 5px;
+    background-image: url('../images/cta-arrow.svg');
+    background-size: cover;
+    width: 1.375rem; //22px
+    height: 1.375rem; //22px
+    content: '';
+    transition: margin-right 0.1s ease-in-out;
+  }
+}
+
+@mixin cta-18 {
+  @include cta-16;
+  @include font-size(18, 26);
+  padding-right: 37px; // to be fine tuned
+}
+
+@mixin cta-21 {
+  @include cta-16;
+  @include font-size(21, 30);
+  padding-right: 50px; // to be fine tuned
+
+  &:after {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@mixin section-color-text {
+  .menu-about-mtc & {
+    color: $about-bg;
+  }
+  .menu-planning & {
+    color: $planning-bg;
+  }
+  .menu-operations & {
+    color: $operations-bg;
+  }
+  .menu-funding & {
+    color: $funding-bg;
+  }
+  .menu-advocacy & {
+    color: $advocacy-bg;
+  }
+}
+
+@mixin section-color-bg {
+  .menu-about-mtc & {
+    background-color: $about-bg;
+  }
+  .menu-planning & {
+    background-color: $planning-bg;
+  }
+  .menu-operations & {
+    background-color: $operations-bg;
+  }
+  .menu-funding & {
+    background-color: $funding-bg;
+  }
+  .menu-advocacy & {
+    background-color: $advocacy-bg;
+  }
+}
+
+@mixin section-color-bg-light {
+  .menu-about-mtc & {
+    background-color: $about-bg-light;
+  }
+  .menu-planning & {
+    background-color: $planning-bg-light;
+  }
+  .menu-operations & {
+    background-color: $operations-bg-light;
+  }
+  .menu-funding & {
+    background-color: $funding-bg-light;
+  }
+  .menu-advocacy & {
+    background-color: $advocacy-bg-light;
+  }
+}
+
+@mixin section-color-bg-light-mm {
+  // to override smartmenus bg color approach, we need to use background here vs background-color
+  .mm-promo.menu-about-mtc & {
+    background: $about-bg-light-mm;
+  }
+  .mm-promo.menu-planning & {
+    background: $planning-bg-light-mm;
+  }
+  .mm-promo.menu-operations & {
+    background: $operations-bg-light-mm;
+  }
+  .mm-promo.menu-funding & {
+    background: $funding-bg-light-mm;
+  }
+  .mm-promo.menu-advocacy & {
+    background: $advocacy-bg-light-mm;
+  }
+}
+
+@mixin card-color-bg {
+  transition: background-color 0.1s ease-in-out;
+  .menu-about-mtc &  {
+    background-color: $about-bg-light;
+  }
+  &.card__color--mtc-sky-blue {
+    background-color: $about-bg-light !important;
+  }
+  .menu-planning & {
+    background-color: $planning-bg-light;
+  }
+  &.card__color--mtc-purple {
+    background-color: $planning-bg-light !important;
+  }
+  .menu-operations & {
+    background-color: $operations-bg-light;
+  }
+  &.card__color--mtc-teal {
+    background-color: $operations-bg-light !important;
+  }
+  .menu-funding & {
+    background-color: $funding-bg-light;
+  }
+  &.card__color--mtc-grass-green {
+    background-color: $funding-bg-light !important;
+  }
+  .menu-advocacy & {
+    background-color: $advocacy-bg-light;
+  }
+  &.card__color--mtc-orange {
+    background-color: $advocacy-bg-light !important;
+  }
+  &.card__color--mtc-midnight-blue {
+    background-color: $midnight-blue-10;
+  }
+  &.card__color--abag-red {
+    background-color: $mtc-red;
+  }
+
+  &.card__tint--dark {
+    .menu-about-mtc & {
+      background-color: $about-bg;
+    }
+    &.card__color--mtc-sky-blue {
+      background-color: $about-bg !important;
+    }
+    .menu-planning & {
+      background-color: $planning-bg;
+    }
+    &.card__color--mtc-purple {
+      background-color: $planning-bg !important;
+    }
+    .menu-operations & {
+      background-color: $operations-bg-a11y;
+    }
+    &.card__color--mtc-teal {
+      background-color: $operations-bg-a11y !important;
+    }
+    .menu-funding & {
+      background-color: $funding-bg;
+    }
+    &.card__color--mtc-grass-green {
+      background-color: $funding-bg !important;
+    }
+    .menu-advocacy & {
+      background-color: $advocacy-bg;
+    }
+    &.card__color--mtc-orange {
+      background-color: $advocacy-bg !important;
+    }
+    &.card__color--mtc-midnight-blue {
+      background-color: $midnight-blue;
+    }
+    &.card__color--abag-red {
+      background-color: $mtc-red;
+    }
+  }
+}
+
+@mixin card-color-bg-hover {
+  .menu-about-mtc &  {
+    background-color: $about-bg-light-hover;
+  }
+  &.card__color--mtc-sky-blue {
+    background-color: $about-bg-light-hover !important;
+  }
+  .menu-planning & {
+    background-color: $planning-bg-light-hover;
+  }
+  &.card__color--mtc-purple {
+    background-color: $planning-bg-light-hover !important;
+  }
+  .menu-operations & {
+    background-color: $operations-bg-light-hover;
+  }
+  &.card__color--mtc-teal {
+    background-color: $operations-bg-light-hover !important;
+  }
+  .menu-funding & {
+    background-color: $funding-bg-light-hover;
+  }
+  &.card__color--mtc-grass-green {
+    background-color: $funding-bg-light-hover !important;
+  }
+  .menu-advocacy & {
+    background-color: $advocacy-bg-light-hover;
+  }
+  &.card__color--mtc-orange {
+    background-color: $advocacy-bg-light-hover !important;
+  }
+  &.card__color--mtc-midnight-blue {
+    background-color: $midnight-blue-05;
+  }
+  &.card__color--abag-red {
+    background-color: $mtc-red-bg-hover;
+  }
+
+  &.card__tint--dark {
+    .menu-about-mtc & {
+      background-color: $about-bg-hover;
+    }
+    &.card__color--mtc-sky-blue {
+      background-color: $about-bg-hover !important;
+    }
+    .menu-planning & {
+      background-color: $planning-bg-hover;
+    }
+    &.card__color--mtc-purple {
+      background-color: $planning-bg-hover !important;
+    }
+    .menu-operations & {
+      background-color: $operations-bg-hover;
+    }
+    &.card__color--mtc-teal {
+      background-color: $operations-bg-hover !important;
+    }
+    .menu-funding & {
+      background-color: $funding-bg-hover;
+    }
+    &.card__color--mtc-grass-green {
+      background-color: $funding-bg-hover !important;
+    }
+    .menu-advocacy & {
+      background-color: $advocacy-bg-hover;
+    }
+    &.card__color--mtc-orange {
+      background-color: $advocacy-bg-hover !important;
+    }
+    &.card__color--mtc-midnight-blue {
+      background-color: $midnight-blue-bg-hover;
+    }
+    &.card__color--abag-red {
+      background-color: $mtc-red-bg-hover;
+    }
+  }
+}
+
+@mixin card-color-bg-image {
+  transition: background-color 0.1s ease-in-out;
+  .menu-about-mtc & {
+    background-color: rgba($about-bg, .9);
+  }
+  &.card__color--mtc-sky-blue {
+    background-color: rgba($about-bg, .9) !important;
+  }
+  .menu-planning & {
+    background-color: rgba($planning-bg, .9);
+  }
+  &.card__color--mtc-purple {
+    background-color: rgba($planning-bg, .9) !important;
+  }
+  .menu-operations & {
+    background-color: rgba($operations-bg-a11y, .9);
+  }
+  &.card__color--mtc-teal {
+    background-color: rgba($operations-bg-a11y, .9) !important;
+  }
+  .menu-funding & {
+    background-color: rgba($funding-bg, .9);
+  }
+  &.card__color--mtc-grass-green {
+    background-color: rgba($funding-bg, .9) !important;
+  }
+  .menu-advocacy & {
+    background-color: rgba($advocacy-bg, .9);
+  }
+  &.card__color--mtc-orange {
+    background-color: rgba($advocacy-bg, .9) !important;
+  }
+  &.card__color--mtc-midnight-blue {
+    background-color: rgba($midnight-blue, .9);
+  }
+  &.card__color--abag-red {
+    background-color: rgba($mtc-red, .9);
+  }
+}
+
+@mixin card-color-bg-image-hover {
+  .menu-about-mtc & {
+    background-color: rgba($about-bg-hover, .9);
+  }
+  &.card__color--mtc-sky-blue {
+    background-color: rgba($about-bg-hover, .9) !important;
+  }
+  .menu-planning & {
+    background-color: rgba($planning-bg-hover, .9);
+  }
+  &.card__color--mtc-purple {
+    background-color: rgba($planning-bg-hover, .9) !important;
+  }
+  .menu-operations & {
+    background-color: rgba($operations-bg-hover, .9);
+  }
+  &.card__color--mtc-teal {
+    background-color: rgba($operations-bg-hover, .9) !important;
+  }
+  .menu-funding & {
+    background-color: rgba($funding-bg-hover, .9);
+  }
+  &.card__color--mtc-grass-green {
+    background-color: rgba($funding-bg-hover, .9) !important;
+  }
+  .menu-advocacy & {
+    background-color: rgba($advocacy-bg-hover, .9);
+  }
+  &.card__color--mtc-orange {
+    background-color: rgba($advocacy-bg-hover, .9) !important;
+  }
+  &.card__color--mtc-midnight-blue {
+    background-color: rgba($midnight-blue-bg-hover, .9);
+  }
+  &.card__color--abag-red {
+    background-color: rgba($mtc-red-bg-hover, .9);
+  }
+}
+
+@mixin card-color-border {
+  transition: background-color 0.1s ease-in-out;
+  .menu-about-mtc &  {
+    border: 1px solid $about-bg-light;
+  }
+  &.card__color--mtc-sky-blue {
+    border: 1px solid $about-bg-light !important;
+  }
+  .menu-planning & {
+    border: 1px solid $planning-bg-light;
+  }
+  &.card__color--mtc-purple {
+    border: 1px solid $planning-bg-light !important;
+  }
+  .menu-operations & {
+    border: 1px solid $operations-bg-light;
+  }
+  &.card__color--mtc-teal {
+    border: 1px solid $operations-bg-light !important;
+  }
+  .menu-funding & {
+    border: 1px solid $funding-bg-light;
+  }
+  &.card__color--mtc-grass-green {
+    border: 1px solid $funding-bg-light !important;
+  }
+  .menu-advocacy & {
+    border: 1px solid $advocacy-bg-light;
+  }
+  &.card__color--mtc-orange {
+    border: 1px solid $advocacy-bg-light !important;
+  }
+  &.card__color--mtc-midnight-blue {
+    border: 1px solid $midnight-blue-10;
+  }
+  &.card__color--abag-red {
+    border: 1px solid $mtc-red;
+  }
+
+  &.card__tint--dark {
+    .menu-about-mtc & {
+      border: 1px solid $about-bg;
+    }
+    &.card__color--mtc-sky-blue {
+      border: 1px solid $about-bg !important;
+    }
+    .menu-planning & {
+      border: 1px solid $planning-bg;
+    }
+    &.card__color--mtc-purple {
+      border: 1px solid $planning-bg !important;
+    }
+    .menu-operations & {
+      border: 1px solid $operations-bg;
+    }
+    &.card__color--mtc-teal {
+      border: 1px solid $operations-bg !important;
+    }
+    .menu-funding & {
+      border: 1px solid $funding-bg;
+    }
+    &.card__color--mtc-grass-green {
+      border: 1px solid $funding-bg !important;
+    }
+    .menu-advocacy & {
+      border: 1px solid $advocacy-bg;
+    }
+    &.card__color--mtc-orange {
+      border: 1px solid $advocacy-bg !important;
+    }
+    &.card__color--mtc-midnight-blue {
+      border: 1px solid $midnight-blue;
+    }
+    &.card__color--abag-red {
+      border: 1px solid $mtc-red;
+    }
+  }
+}
+
+@mixin story-accent-color {
+  &.story__color--mtc-sky-blue {
+    .story__text-area h2 {
+      color: $sky-blue-bg;
+    }
+    .story__title-slide .story__text-area {
+      background-color: $sky-blue-bg;
+    }
+    .story__slide {
+      background-color: $sky-blue-bg;
+      a {
+        color: $sky-blue-bg;
+      }
+    }
+  }
+  &.story__color--mtc-purple {
+    .story__text-area h2 {
+      color: $mtc-purple;
+    }
+    .story__title-slide .story__text-area {
+      background-color: $mtc-purple;
+    }
+    .story__slide {
+      background-color: $mtc-purple;
+      a {
+        color: $mtc-purple;
+      }
+    }
+  }
+  &.story__color--mtc-teal {
+    .story__text-area h2 {
+      color: $mtc-teal;
+    }
+    .story__title-slide .story__text-area {
+      background-color: $mtc-teal;
+    }
+    .story__slide {
+      background-color: $mtc-teal;
+      a {
+        color: $mtc-teal;
+      }
+    }
+  }
+  &.story__color--mtc-grass-green {
+    .story__text-area h2 {
+      color: $grass-green-bg;
+    }
+    .story__title-slide .story__text-area {
+      background-color: $grass-green-bg;
+    }
+    .story__slide {
+      background-color: $grass-green-bg;
+      a {
+        color: $grass-green-bg;
+      }
+    }
+  }
+  &.story__color--mtc-orange {
+    .story__text-area h2 {
+      color: $mtc-orange-bg;
+    }
+    .story__title-slide .story__text-area {
+      background-color: $mtc-orange-bg;
+    }
+    .story__slide {
+      background-color: $mtc-orange-bg;
+      a {
+        color: $mtc-orange-bg;
+      }
+    }
+  }
+  &.story__color--mtc-midnight-blue {
+    .story__text-area h2 {
+      color: $midnight-blue;
+    }
+    .story__title-slide .story__text-area {
+      background-color: $midnight-blue;
+      h1 {
+        color: $mtc-gold;
+      }
+    }
+    .slick-slide.story__slide {
+      background-color: $midnight-blue;
+      .field-name-field-cta-link a {
+        color: $midnight-blue;
+        &:hover,
+        &:focus {
+          color: $midnight-blue;
+          background-color: $mtc-gold;
+        }
+      }
+    }
+  }
+  &.story__color--abag-red {
+    .story__text-area h2 {
+      color: $mtc-red;
+    }
+    .story__title-slide .story__text-area {
+      background-color: $mtc-red;
+    }
+    .story__slide {
+      background-color: $mtc-red;
+      a {
+        color: $mtc-red;
+      }
+    }
+  }
+}
+
+@mixin story-background-color {
+  &.story__background--light-gray {
+    .story__text-area {
+      background-color: $midnight-blue-10;
+    }
+  }
+  &.story__background--white {
+    .story__text-area {
+      background-color: $white;
+    }
+  }
+}
+
+@mixin decoration($color: $purple, $vertical: bottom, $horizontal: left, $size: 30) {
+  $half: $size / 2;
+
+  // decoration box is in relation to the iamge
+  position: relative;
+
+  &:after {
+    display: block;
+    position: absolute;
+    bottom: -#{$half}px;
+    left: 0;
+    width: #{$size}px;
+    height: #{$size}px;
+    background-color: $color;
+    content: '';
+
+    @if $vertical == top {
+      top: -#{$half}px;
+      bottom: auto;
+
+      @if $horizontal == center {
+        top: 0;
+      }
+    }
+
+    @if $horizontal == right {
+      right: 0;
+      left: auto;
+    } @else if $horizontal == center {
+      left: -#{$half}px;
+    }
+  }
+}

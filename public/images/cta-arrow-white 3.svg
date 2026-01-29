@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 30 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g id="Symbols">
+        <g id="arw-w-bg">
+            <path id="Fill-3" d="M25.565,15.407L19.248,21.725C19.023,21.95 18.658,21.95 18.434,21.725L17.492,20.784C17.265,20.556 17.269,20.186 17.5,19.963L21.37,16.246L4.841,16.246C4.523,16.246 4.266,15.989 4.266,15.671L4.266,14.329C4.266,14.011 4.523,13.754 4.841,13.754L21.37,13.754L17.5,10.037C17.269,9.814 17.265,9.444 17.492,9.215L18.434,8.275C18.658,8.05 19.023,8.05 19.246,8.275L25.565,14.593C25.79,14.818 25.79,15.182 25.565,15.407M15,0C6.75,0 0,6.75 0,15C0,23.25 6.75,30 15,30C23.25,30 30,23.25 30,15C30,6.75 23.25,0 15,0" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+    </g>
+</svg>

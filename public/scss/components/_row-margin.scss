@@ -1,0 +1,11 @@
+%row-margin {
+  margin-bottom: 30px;
+
+  @include respond-to(xlarge) {
+    margin-bottom: 50px;
+  }
+
+  @include respond-to(max) {
+    margin-bottom: 60px;
+  }
+}
